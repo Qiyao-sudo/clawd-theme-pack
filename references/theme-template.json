@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "name": "Paimon 派蒙",
+  "author": "ZCode",
+  "version": "1.1.0",
+  "description": "Q 版派蒙（原神灵感）主题包——飘浮的小派蒙陪你写代码。SVG wrapper + CSS keyframes 动画版，每个 AI 状态都有专属动效。",
+
+  "customization": {
+    "petTint": false
+  },
+
+  "viewBox": {
+    "_comment": "原点 0,0 + 实际图尺寸(1161x1246)，与 SVG wrapper 的 viewBox 完全一致。照搬 codex-pet 成功模式，避免负坐标原点导致渲染裁切。",
+    "x": 0,
+    "y": 0,
+    "width": 1161,
+    "height": 1246
+  },
+
+  "eyeTracking": {
+    "enabled": false,
+    "states": []
+  },
+
+  "rendering": {
+    "_comment": "svgChannel:object 强制所有 SVG 走 <object> 通道，确保 <style>@keyframes</style> 动画与同目录 PNG 引用生效。",
+    "svgChannel": "object"
+  },
+
+  "states": {
+    "idle":         ["idle.svg"],
+    "thinking":     ["thinking.svg"],
+    "working":      ["working.svg"],
+    "juggling":     ["juggling.svg"],
+    "error":        ["error.svg"],
+    "attention":    ["happy.svg"],
+    "notification": ["notification.svg"],
+    "sleeping":     ["sleeping.svg"],
+    "waking":       ["waking.svg"]
+  },
+
+  "sleepSequence": {
+    "mode": "direct"
+  },
+
+  "workingTiers": [
+    { "minSessions": 3, "file": "building.svg" },
+    { "minSessions": 2, "file": "juggling.svg" },
+    { "minSessions": 1, "file": "working.svg" }
+  ],
+
+  "jugglingTiers": [
+    { "minSessions": 2, "file": "conducting.svg" },
+    { "minSessions": 1, "file": "juggling.svg" }
+  ],
+
+  "timings": {
+    "mouseIdleTimeout": 20000,
+    "mouseSleepTimeout": 60000
+  },
+
+  "hitBoxes": {
+    "_comment": "坐标为 viewBox 单位(0,0,1161,1246)。default 覆盖派蒙身体大部分区域(x150-1037, y120-1120)，点哪都能拖动/点击。",
+    "default":  { "x": 150, "y": 120, "w": 887, "h": 1000 },
+    "sleeping": { "x": 150, "y": 120, "w": 887, "h": 1000 }
+  },
+  "sleepingHitboxFiles": ["sleeping.svg"],
+
+  "reactions": {
+    "drag":       { "file": "react-drag.svg" },
+    "clickLeft":  { "file": "react-poke.svg", "duration": 2500 },
+    "clickRight": { "file": "react-poke.svg", "duration": 2500 }
+  },
+
+  "miniMode": {
+    "supported": false
+  },
+
+  "objectScale": {
+    "_comment": "走 objectScale 路径(无 layout.contentBox)。widthRatio/heightRatio 按竖图比例(1161:1246)避免变形; offsetX/offsetY 使派蒙水平+垂直居中。注意:绝不能用默认 offsetX:-0.45(那是 Crab 模板值,会把派蒙推出窗口左侧)。",
+    "widthRatio": 0.745,
+    "heightRatio": 0.8,
+    "offsetX": 0.1275,
+    "offsetY": 0.1
+  }
+}
